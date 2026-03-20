@@ -1,10 +1,18 @@
 .columns > div {
   display: flex;
   flex-direction: column;
+  gap: var(--spacing-lg);
 }
 
 .columns img {
   width: 100%;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--transition-base);
+}
+
+.columns img:hover {
+  transform: scale(1.02);
 }
 
 .columns > div > div {
@@ -23,7 +31,7 @@
   .columns > div {
     align-items: center;
     flex-direction: unset;
-    gap: 24px;
+    gap: var(--spacing-xl);
   }
 
   .columns > div > div {

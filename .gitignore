@@ -2,6 +2,10 @@
 coverage/*
 logs/*
 node_modules/*
+.agents/*
+.cursor/*
+.local/*
+.env
 
 helix-importer-ui
 .DS_Store

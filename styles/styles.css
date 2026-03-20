@@ -13,11 +13,23 @@
 :root {
   /* colors */
   --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --light-color: #f8f9fc;
+  --dark-color: #1a1d29;
+  --text-color: #0f172a;
+  --text-secondary: #64748b;
+  --link-color: #6366f1;
+  --link-hover-color: #4f46e5;
+  --accent-color: #8b5cf6;
+  
+  /* modern design tokens */
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 
   /* fonts */
   --body-font-family: roboto, roboto-fallback, sans-serif;
@@ -36,8 +48,15 @@
   --heading-font-size-s: 24px;
   --heading-font-size-xs: 22px;
 
+  /* spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
   /* nav height */
-  --nav-height: 64px;
+  --nav-height: 70px;
 }
 
 /* fallback fonts */
@@ -51,6 +70,11 @@
   font-family: roboto-fallback;
   size-adjust: 99.529%;
   src: local('Arial');
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
 
 @media (width >= 900px) {
@@ -67,6 +91,8 @@
     --heading-font-size-m: 22px;
     --heading-font-size-s: 20px;
     --heading-font-size-xs: 18px;
+    
+    --nav-height: 76px;
   }
 }
 
@@ -107,9 +133,11 @@ h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.2;
   scroll-margin: 40px;
+  letter-spacing: -0.02em;
+  color: var(--text-color);
 }
 
 h1 { font-size: var(--heading-font-size-xxl); }
@@ -136,10 +164,12 @@ pre {
 
 pre {
   padding: 16px;
-  border-radius: 8px;
-  background-color: var(--light-color);
+  border-radius: 12px;
+  background-color: var(--dark-color);
+  color: #f1f5f9;
   overflow-x: auto;
   white-space: pre;
+  box-shadow: var(--shadow-md);
 }
 
 main > div {
@@ -158,6 +188,7 @@ a:any-link {
   color: var(--link-color);
   text-decoration: none;
   overflow-wrap: break-word;
+  transition: color var(--transition-fast);
 }
 
 a:hover {
@@ -172,42 +203,63 @@ button {
   display: inline-block;
   max-width: 100%;
   margin: 12px 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
+  border: none;
+  border-radius: 12px;
+  padding: 0.75em 2em;
   font-family: var(--body-font-family);
   font-style: normal;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 16px;
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
-  background-color: var(--link-color);
+  background: var(--gradient-primary);
   color: var(--background-color);
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  transform: translateY(0);
 }
 
 a.button:hover,
 a.button:focus,
 button:hover,
 button:focus {
-  background-color: var(--link-hover-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
   cursor: pointer;
+}
+
+a.button:active,
+button:active {
+  transform: translateY(0);
 }
 
 button:disabled,
 button:disabled:hover {
-  background-color: var(--light-color);
-  cursor: unset;
+  background: var(--light-color);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 a.button.secondary,
 button.secondary {
-  background-color: unset;
-  border: 2px solid currentcolor;
-  color: var(--text-color);
+  background: transparent;
+  border: 2px solid var(--link-color);
+  color: var(--link-color);
+  box-shadow: none;
+}
+
+a.button.secondary:hover,
+button.secondary:hover {
+  background: var(--link-color);
+  color: var(--background-color);
+  box-shadow: var(--shadow-lg);
 }
 
 main img {
@@ -251,7 +303,8 @@ main > .section:first-of-type {
 /* section metadata */
 main .section.light,
 main .section.highlight {
-  background-color: var(--light-color);
+  background: linear-gradient(135deg, var(--light-color) 0%, rgba(147, 197, 253, 0.1) 100%);
   margin: 0;
   padding: 40px 0;
+  border-radius: 16px;
 }

@@ -1,1 +1,5 @@
-/* stylelint-disable no-empty-source */
+/* Fragment block styling */
+.fragment {
+  border-radius: 12px;
+  transition: all var(--transition-base);
+}
