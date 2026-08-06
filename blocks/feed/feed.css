@@ -1,0 +1,84 @@
+/* Feed block — thought-leadership feed. Reuses the card visual language. */
+.feed > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg, 24px);
+}
+
+@media (width >= 600px) {
+  .feed > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .feed > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.feed > ul > li {
+  background-color: var(--background-color, #fff);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md, 0 2px 8px rgb(0 0 0 / 10%));
+  transition: transform var(--transition-base, 0.2s ease), box-shadow var(--transition-base, 0.2s ease);
+}
+
+.feed > ul > li:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl, 0 12px 32px rgb(0 0 0 / 15%));
+}
+
+.feed .feed-card-image {
+  line-height: 0;
+  overflow: hidden;
+}
+
+.feed .feed-card-image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform var(--transition-base, 0.2s ease);
+}
+
+.feed > ul > li:hover .feed-card-image img {
+  transform: scale(1.05);
+}
+
+.feed .feed-card-body {
+  margin: var(--spacing-md, 16px);
+}
+
+.feed .feed-card-body h3 {
+  margin: 0 0 8px;
+}
+
+.feed .feed-card-body a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.feed .feed-card-body a:hover h3 {
+  text-decoration: underline;
+}
+
+/* featured item spans full width on larger screens */
+@media (width >= 600px) {
+  .feed > ul > li.feed-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+.feed .feed-empty {
+  text-align: center;
+  color: var(--text-color, #333);
+  padding: var(--spacing-lg, 24px);
+  font-style: italic;
+}

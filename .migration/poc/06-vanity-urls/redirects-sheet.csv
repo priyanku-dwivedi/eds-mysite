@@ -1,0 +1,6 @@
+Source,Destination,Type,Owner,Notes
+/insights,/thought-leadership,301,editorial-team,Vanity entry point for the insights hub
+/resources,/thought-leadership/resources,301,editorial-team,Short vanity for resource library
+/newsroom/latest,/newsroom/latest-quarterly-update,302,news-team,Always points to current quarterly update (temporary; changes each quarter)
+/thought-leadership,/thought-leadership,200,editorial-team,Canonical hub page — no redirect (listed for inventory clarity)
+/old-blog/2024-recap,/newsroom/2024-recap,301,news-team,Preserves retired legacy URL after migration

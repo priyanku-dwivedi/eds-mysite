@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  DEMO ONLY — NON-FUNCTIONAL STATIC FORM MOCKUP.
+  This is NOT an AEM form and NOT an Adaptive Form. It does not submit, store, or
+  process any data. No AEM Forms capability is used or implied. It exists solely to
+  illustrate field layout and CTA placement for stakeholder discussion. The real form
+  is built and hosted on an approved EXTERNAL platform (see non-salesforce-external-cta.md).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DEMO ONLY — Non-functional form mockup</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; }
+    .demo-banner { background: #ffe8cc; border: 2px dashed #d9480f; color: #8a3800; padding: 12px 16px; border-radius: 8px; font-weight: 700; margin-bottom: 24px; }
+    fieldset { border: 1px solid #ddd; border-radius: 12px; padding: 24px; }
+    legend { font-weight: 700; padding: 0 8px; }
+    label { display: block; margin: 16px 0 6px; font-weight: 600; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #bbb; border-radius: 8px; font-size: 16px; }
+    .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; }
+    .consent input { width: auto; margin-top: 4px; }
+    .privacy { font-size: 13px; color: #555; margin-top: 8px; }
+    .cta { margin-top: 24px; }
+    .cta a { display: inline-block; background: #adb5bd; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: 700; pointer-events: none; }
+    .note { font-size: 13px; color: #777; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">⚠ DEMO ONLY — Non-functional mockup. This form does not submit or store any data. The live form is hosted externally.</div>
+
+  <fieldset>
+    <legend>Insights Newsletter Subscription (mockup)</legend>
+
+    <label for="firstName">First name *</label>
+    <input id="firstName" type="text" disabled placeholder="Jane">
+
+    <label for="email">Email address *</label>
+    <input id="email" type="email" disabled placeholder="jane@example.com">
+
+    <label for="company">Company</label>
+    <input id="company" type="text" disabled placeholder="Example Co.">
+
+    <label for="topics">Topics of interest</label>
+    <select id="topics" disabled>
+      <option>Sustainability</option>
+      <option>Design systems</option>
+      <option>Research</option>
+    </select>
+
+    <div class="consent">
+      <input id="consent" type="checkbox" disabled>
+      <label for="consent" style="margin:0;font-weight:400;">I agree to receive the newsletter and accept the privacy policy. *</label>
+    </div>
+    <p class="privacy">Privacy notice: your data is processed by our external marketing platform per our <a href="/privacy">privacy policy</a>. (Placement example only.)</p>
+
+    <div class="cta">
+      <a href="#" aria-disabled="true">Subscribe (disabled in mockup)</a>
+    </div>
+    <p class="note">In production this CTA links to the approved external form; AEM does not process the submission.</p>
+  </fieldset>
+</body>
+</html>

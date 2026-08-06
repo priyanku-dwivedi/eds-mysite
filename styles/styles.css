@@ -24,10 +24,10 @@
   /* modern design tokens */
   --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 10%), 0 8px 10px -6px rgb(0 0 0 / 10%);
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -91,7 +91,6 @@ html {
     --heading-font-size-m: 22px;
     --heading-font-size-s: 20px;
     --heading-font-size-xs: 18px;
-    
     --nav-height: 76px;
   }
 }
@@ -302,9 +301,29 @@ main > .section:first-of-type {
 
 /* section metadata */
 main .section.light,
-main .section.highlight {
-  background: linear-gradient(135deg, var(--light-color) 0%, rgba(147, 197, 253, 0.1) 100%);
+main .section.highlight,
+main .section.light-bg {
+  background: linear-gradient(135deg, var(--light-color) 0%, rgb(147 197 253 / 10%) 100%);
   margin: 0;
   padding: 40px 0;
   border-radius: 16px;
+}
+
+/*
+ * Controlled spacing variants (Deliverable 5 / Deliverable 7 spacing decision).
+ * Authors select these by name in the Section Metadata "Style" field.
+ * No arbitrary CSS or pixel values are exposed to authors — only this fixed set.
+ */
+main > .section.spacious {
+  margin: 80px 0;
+}
+
+main > .section.compact {
+  margin: 16px 0;
+}
+
+@media (width >= 900px) {
+  main > .section.spacious {
+    margin: 120px 0;
+  }
 }
