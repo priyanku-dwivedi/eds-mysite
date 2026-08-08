@@ -19,12 +19,6 @@ indices:
       category:
         select: head > meta[name="category"]
         value: attribute(el, "content")
-      author:
-        select: head > meta[name="author"]
-        value: attribute(el, "content")
       publicationDate:
         select: head > meta[name="publication-date"]
         value: attribute(el, "content")
-      lastModified:
-        select: none
-        value: parseTimestamp(headers("last-modified"), "ddd, DD MMM YYYY hh:mm:ss GMT")
