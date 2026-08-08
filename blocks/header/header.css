@@ -176,6 +176,53 @@ header nav .nav-sections ul > li {
   transition: transform var(--transition-fast);
 }
 
+/*
+ * Reset the global gradient-button styling on nav links. EDS auto-converts a
+ * paragraph containing a single link into <a class="button">; in the nav we
+ * always want plain text links, whether authored as a list or paragraphs.
+ */
+header nav .nav-sections a.button:any-link,
+header nav .nav-sections a:any-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-weight: inherit;
+  font-size: inherit;
+  color: currentcolor;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+header nav .nav-sections .button-container {
+  margin: 0;
+}
+
+header nav .nav-sections a:hover {
+  color: var(--link-color);
+  background: none;
+  box-shadow: none;
+  transform: none;
+  text-decoration: none;
+}
+
+/* lay nav-section paragraphs out horizontally too (fallback when authored as <p>) */
+@media (width >= 900px) {
+  header nav .nav-sections .default-content-wrapper {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  header nav .nav-sections .default-content-wrapper > p {
+    margin: 0;
+  }
+}
+
 header nav .nav-sections ul > li > ul {
   margin-top: 0;
 }
@@ -270,4 +317,54 @@ header nav .nav-sections ul > li > ul > li {
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+}
+
+header nav .nav-tools .default-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+header nav .nav-tools p {
+  margin: 0;
+}
+
+/* Search + Login are plain links; the last tool (Contact) stays a CTA button. */
+header nav .nav-tools a.button:any-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-size: inherit;
+  font-weight: 500;
+  color: currentcolor;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+header nav .nav-tools a:hover {
+  color: var(--link-color);
+  background: none;
+  box-shadow: none;
+  transform: none;
+  text-decoration: none;
+}
+
+/* keep the final tool as a compact CTA button */
+header nav .nav-tools p:last-child a.button:any-link {
+  padding: 0.5em 1.25em;
+  border-radius: 10px;
+  color: var(--background-color);
+  background: var(--gradient-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+header nav .nav-tools p:last-child a.button:hover {
+  color: var(--background-color);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
 }
